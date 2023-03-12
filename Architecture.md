@@ -20,7 +20,11 @@ Hence, all fields in an index **must use the same text preprocessing steps** (to
 
 ## Text
 
+Text fields are used for performing full-text search as described above. At index and query time, a tokenizer and analyzer is required for preprocessing texts and queries. It is not possible to use text fields for filtering or exact matches, which is possible with the Keyword field.
+
 ## Keyword
+
+Keyword fields are meant for storing short strings (or an array of strings), usually containing information such as a category, tags or so on. They can be used for fuzzy matching or filtering, but not for a scored full-text search.
 
 ## Number
 
