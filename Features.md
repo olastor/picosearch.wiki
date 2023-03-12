@@ -1,3 +1,5 @@
 # Fuzzy Matching
 
 # Filtering
+
+# Synonyms
