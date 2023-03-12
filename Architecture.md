@@ -31,12 +31,8 @@ Keyword fields are meant for storing short strings (or an array of strings), usu
 
 Number fields store numeric values and can be used for filtering or range filtering.
 
-**Internal Storage**
-
 ## Date
 
-**Internal Storage**
-
-see Number Field
+Date fields store dates, formatted as number.
 
 # Comparisons
