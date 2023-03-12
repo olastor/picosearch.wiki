@@ -1,5 +1,5 @@
-# Use Cases 
+# Design Considerations
 
-# Multi-field scoring using BM25F
+# Search Algorithm
 
-# Comparison with alternative libraries
+# Comparisons
