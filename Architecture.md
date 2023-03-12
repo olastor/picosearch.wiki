@@ -16,4 +16,14 @@ The underlying search method used for full-text search is **BM25F**, which is [a
 
 Hence, all fields in an index **must use the same text preprocessing steps** (tokenizer, analyzer) and cannot use, e.g. language-specific analyzers (as in other search engines). When multiple analyzers need to be used, multiple indexes must be created.
 
+# Field Types
+
+## Text
+
+## Keyword
+
+## Number
+
+## Date
+
 # Comparisons
