@@ -24,14 +24,21 @@ Text fields are used for performing full-text search as described above. At inde
 
 ## Keyword
 
-### Description
-
 Keyword fields are meant for storing short strings (or an array of strings), usually containing information such as a category, tags or so on. They can be used for fuzzy matching or filtering, but not for a scored full-text search.
+
+**Internal Storage**
+
 
 ## Number
 
 Number fields store numeric values and can be used for filtering or range filtering.
 
+**Internal Storage**
+
 ## Date
+
+**Internal Storage**
+
+see Number Field
 
 # Comparisons
