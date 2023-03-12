@@ -6,8 +6,14 @@ Supported documents are **objects with multiple fields of different types**, suc
 
 The index created for searching must be **JSON-serializable**, allowing for fetching indexes in browsers and generating them in advance. The **source documents are by default not included in the index**. Whenever access to specific source documents is required during the search routine, such as text highlighting, **the user should specify a simple async function for retrieving specific documents by their ID** (which could be a simple array lookup or an HTTP request).
 
+The main use case addressed by this module is the **generation of static indexes**. As data structures are **optimized for speed at query-time and resource efficiency**, **removing and editing documents dynamically may be slow and unoptimized**.
+
 This module **tries to minimize external dependencies**, especially those that are language-specific. Other modules tend to include tokenizers, stemmers and stopword lists of different languages, which adds many unused resources and significantly increases bundle-sizes when used in browsers. Thus, **users of this module are responsible for providing such functions for their specific needs**.
 
 # Search Algorithm
+
+The underlying search method used for full-text search is **BM25F**, which is [a variant of the BM25 algorithm for information retrieval with support for multiple streams/fields](https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf#page=31). Searching across multiple fields with (optional) field-specific weights is therefore one of the core strengths of this module. BM25F is also [used](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-combined-fields-query.html) by Elasticsearch in the `combined_fields` query type. To ensure the implementation is correct, tests [exist](https://github.com/olastor/picosearch/blob/main/test/scoring.spec.ts) check on some datasets of the [BEIR benchmark](https://github.com/beir-cellar/beir/) whether the ndcg10 norm is above a minimum expected value (of other known BM25 baselines).
+
+Hence, all fields in an index **must use the same text preprocessing steps** (tokenizer, analyzer) and cannot use, e.g. language-specific analyzers (as in other search engines). When multiple analyzers need to be used, multiple indexes must be created.
 
 # Comparisons
