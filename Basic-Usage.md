@@ -1,4 +1,4 @@
-## Creating a Mapping
+# Creating a Mapping
 
 ```typescript
 const myIndexMapping = {
@@ -9,8 +9,8 @@ const myIndexMapping = {
 }
 ```
 
-## Creating an Index
+# Creating an Index
 
-## Indexing new documents
+# Indexing new documents
 
-## Making a simple search query
+# Making a simple search query
