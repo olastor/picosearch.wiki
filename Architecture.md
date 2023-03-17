@@ -38,5 +38,3 @@ Number fields store numeric values and can be used for filtering or range filter
 ## Date
 
 Date fields store dates, formatted as number.
-
-# Comparisons
