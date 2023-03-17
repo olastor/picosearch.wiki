@@ -1,10 +1,19 @@
 # Design Considerations
 
-1. The purpose of this module is to provide **a lightweight and customizable full-text search for small-sized sets of structured documents** (< 10k documents of reasonable length) including additional features, such as **highlighting**, **filtering**, **pagination** etc.
-1. Supported documents are **objects with multiple fields of different types**, such as text fields, keyword fields, number fields, date fields. Searching must be possible **across all text fields or any subset of text fields**. Filtering based on the other field types must be possible.
-1. The index created for searching must be **JSON-serializable**, allowing for fetching indexes in browsers and generating them in advance. The **source documents are by default not included in the index**. Whenever access to specific source documents is required during the search routine, such as text highlighting, **the user should specify a simple async function for retrieving source documents using their IDs** (which could be a simple array lookup or an HTTP request, for example).
-1. The main use case addressed by this module is the **generation of static indexes**. Data structures should be **optimized for speed at query-time and resource efficiency**, **removing and editing documents dynamically may be slow and unoptimized**.
-1. This module **tries to minimize external dependencies**, especially those that are language-specific. Other modules tend to include tokenizers, stemmers and stopword lists of different languages, which adds many unused resources and significantly increases bundle-sizes when used in browsers. Thus, **users of this module are responsible for providing such functions for their specific needs**.
+1. **Lightweight full-text search**
+    - The purpose of this module is to provide **a lightweight and customizable full-text search for small-sized sets of structured documents** (< 10k documents of reasonable length) including additional features, such as **highlighting**, **filtering**, **pagination** etc. for environments with resource constraints (e.g., browsers).
+1. **Structured Documents & Field Types**
+    - Supported documents are **objects with multiple fields of different types**, such as text fields, keyword fields, number fields, date fields.
+    - Searching must be possible **across all text fields or any subset of text fields**.
+    - Filtering based on the other field types must be possible.
+1. **JSON-serializable Search-Index** 
+    - The index created for searching must be **JSON-serializable**, allowing for fetching indexes in browsers and generating them in advance. 
+    - The **source documents are by default not included in the index**. Whenever access to specific source documents is required during the search routine, such as text highlighting, **the user should specify a simple async function for retrieving source documents using their IDs** (which could be a simple array lookup or an HTTP request, for example).
+1. **Optimization for static indexes** 
+    - The main use case addressed by this module is the **generation of static indexes**. Data structures should be **optimized for speed and resource efficiency at query-time**. 
+    - Removing and editing documents dynamically **may be slow**.
+1. **No external dependencies**
+    - This module **tries to minimize external dependencies**, especially those that are language-specific. Other modules tend to include tokenizers, stemmers and stopword lists of different languages, which adds many unused resources and significantly increases bundle-sizes when used in browsers. Thus, **users of this module are responsible for providing such functions for their specific needs**.
 
 # Search Algorithm
 
